@@ -3,6 +3,19 @@
   "name": "新クトゥルフ神話TRPGでマス目戦闘を行う際のマップを作成してください。場所は天上サルガッソー海で正方形のグリッドキャラの平均移動可能マスは8マス程度でそこそこ大規模な戦場です。",
   "createdAt": "2026-12-10T22:27:01.451Z",
   "filename": "13760974-8670-4dc2-a777-11d9899e99f8.json",
-  "geminiStarted": false,
-  "messages": []
+  "geminiStarted": true,
+  "messages": [
+    {
+      "id": "333b9762-8383-4bce-a58a-1d4b9eddb09f",
+      "role": "user",
+      "content": "新クトゥルフ神話TRPGでマス目戦闘を行う際のマップを作成してください。場所は天上サルガッソー海で正方形のグリッドキャラの平均移動可能マスは8マス程度でそこそこ大規模な戦場です。",
+      "status": "pending",
+      "model": "gemini-3.8-flash-high",
+      "client_type": "gemini-bridge",
+      "parent_message_id": null,
+      "created_at": "2026-12-10T22:27:03.010Z",
+      "sender": "ios",
+      "is_cancelled": false
+    }
+  ]
 }

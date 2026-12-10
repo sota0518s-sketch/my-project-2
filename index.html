@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>天上サルガッソー海 — 新クトゥルフ神話TRPG 40×30 マス目戦闘マップ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <h1>天上サルガッソー海</h1>
+        <div class="subtitle">新クトゥルフ神話TRPG（7版）マス目戦闘マップ</div>
+        <div class="spec-row">
+          <span class="chip">40 × 30 正方形グリッド</span>
+          <span class="chip">1マス = 1.5m (約1.6yd)</span>
+          <span class="chip">基準 MOV 8</span>
+        </div>
+      </div>
+
+      <section class="panel-card">
+        <h2>操作モード</h2>
+        <div class="mode-buttons">
+          <button class="btn active" data-mode="token">🎯 トークン選択＆MOV移動</button>
+          <button class="btn" data-mode="mov">🧭 任意マスからMOV到達範囲テスト</button>
+          <button class="btn" data-mode="ruler">📏 射線 (LoS) ＆銃器射程計測</button>
+        </div>
+        <div class="mov-controls">
+          <label for="movRange">テストMOV: <strong id="movVal">8</strong></label>
+          <input type="range" id="movRange" min="4" max="14" value="8" />
+          <label class="toggle-item"><input type="checkbox" id="chkFly" /> 飛行</label>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>表示レイヤー</h2>
+        <div class="toggle-grid">
+          <label class="toggle-item"><input type="checkbox" id="chkGrid" checked /> 正方形グリッド</label>
+          <label class="toggle-item"><input type="checkbox" id="chkCoords" checked /> 座標 (A1-AN30)</label>
+          <label class="toggle-item"><input type="checkbox" id="chkFog" checked /> 星雲の濃霧</label>
+          <label class="toggle-item"><input type="checkbox" id="chkElev" /> 標高 (+1/+2)</label>
+          <label class="toggle-item"><input type="checkbox" id="chkGm" /> KP戦術注釈</label>
+          <label class="toggle-item"><input type="checkbox" id="chkTokens" checked /> サンプルトークン</label>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>カーソル地形データ</h2>
+        <div id="inspectorBox" class="inspector-box">
+          マップ上のマスにカーソルを合わせると、地形効果・標高・遮蔽・CoC7版ルールが表示されます。
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>地形凡例（1マス = 1.5m）</h2>
+        <div class="legend-list">
+          <div class="legend-item"><span class="swatch" style="background:#775334"></span>木造甲板 (コスト1)</div>
+          <div class="legend-item"><span class="swatch" style="background:#525b68"></span>金属甲板 (コスト1)</div>
+          <div class="legend-item"><span class="swatch" style="background:#3f4556"></span>星石岩礁 (コスト1)</div>
+          <div class="legend-item"><span class="swatch" style="background:#85603c"></span>狭橋/渡り板 (コスト1)</div>
+          <div class="legend-item"><span class="swatch" style="background:#1e4d42"></span>星藻密生 (コスト2)</div>
+          <div class="legend-item"><span class="swatch" style="background:#22214a"></span>星渦引き潮 (コスト2)</div>
+          <div class="legend-item"><span class="swatch" style="background:#0c1b33"></span>星海/深淵 (歩行不可)</div>
+          <div class="legend-item"><span class="swatch" style="background:#151828;border-color:#7bf5ea"></span>完全遮蔽 (射線遮断)</div>
+        </div>
+      </section>
+
+      <section class="panel-card">
+        <h2>戦術エリア一覧（クリックで注目）</h2>
+        <div id="zoneList" class="zone-list"></div>
+      </section>
+
+      <section class="panel-card">
+        <h2>高解像度 PNG 書き出し (2560×1920)</h2>
+        <div class="export-stack">
+          <button class="btn btn-export" id="btnExportGrid">⬇ グリッド＆座標付き PNG</button>
+          <button class="btn btn-export" id="btnExportGridless">⬇ ココフォリア用 グリッドなし PNG</button>
+          <button class="btn btn-export" id="btnExportGm">⬇ KP戦術注釈＋凡例付き PNG</button>
+        </div>
+      </section>
+    </aside>
+
+    <main class="viewport-wrap">
+      <header class="topbar">
+        <div class="topbar-hint" id="modeHint">
+          トークンをクリックするとMOV範囲を表示し、到達可能マスをクリックで移動できます。右ドラッグ／スペース+ドラッグでパン、ホイールでズーム。
+        </div>
+        <div class="zoom-controls">
+          <button id="btnZoomOut">−</button>
+          <span id="zoomLabel">100%</span>
+          <button id="btnZoomIn">＋</button>
+          <button id="btnZoomFit">全体表示</button>
+        </div>
+      </header>
+      <div class="canvas-stage" id="canvasStage">
+        <canvas id="mapCanvas"></canvas>
+        <div class="los-floating" id="losFloating"></div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
